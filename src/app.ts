@@ -116,7 +116,7 @@ export function initApp(): void {
   FONTS.forEach((f) => {
     const option = document.createElement('option');
     option.value = f.value;
-    option.textContent = f.name;
+    option.textContent = `${f.lojbanName} (${f.englishName})`;
     fontSelect.appendChild(option);
   });
 

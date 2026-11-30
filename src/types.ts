@@ -1,5 +1,6 @@
 export interface FontDef {
-  name: string;
+  lojbanName: string;
+  englishName: string;
   value: string;
   line: number;
 }
@@ -12,28 +13,28 @@ export interface AppState {
 }
 
 export const FONTS: FontDef[] = [
-  { name: 'Emoji', value: 'emoji', line: 1.5 },
-  { name: 'Vrude', value: 'vrude-regular', line: 1.2 },
-  { name: 'Crisa', value: 'crisa', line: 1.2 },
-  { name: 'Ritli', value: 'ritli-regular', line: 1.2 },
-  { name: 'Primihi', value: 'primihi-regular', line: 1.2 },
-  { name: 'Balvi', value: 'balvi-regular', line: 1.2 },
-  { name: 'Dunda', value: 'dunda-regular', line: 1.2 },
-  { name: 'Nerfopi', value: 'nerfopi-regular', line: 1.2 },
-  { name: 'Tanbo', value: 'tanbo-regular', line: 1.2 },
-  { name: 'Fira Code ZLM', value: 'fira-code-zlm', line: 1.2 },
-  { name: 'Manri', value: 'manri', line: 1.2 },
-  { name: 'Drakono', value: 'drakono', line: 1.2 },
-  { name: 'Piper Karot', value: 'piper-karot', line: 1.2 },
-  { name: 'Tisna', value: 'tisna-bold', line: 1.2 },
-  { name: 'Mongolian (vertical)', value: 'mongolian', line: 1.5 },
-  { name: 'MV Randhoo (Thaana)', value: 'mv-randhoo', line: 1.5 },
-  { name: "su'unda (Sundanese)", value: 'sundanese', line: 1.5 },
-  { name: 'utco (Tibetan)', value: 'tibetan', line: 1.6 },
-  { name: 'krulermorna (Greek)', value: 'krulermorna-greek', line: 1.35 },
-  { name: 'krulermorna (Cyrillic)', value: 'krulermorna-cyrillic', line: 1.35 },
-  { name: 'Coptic', value: 'coptic', line: 1.35 },
-  { name: 'brolermorna (Hebrew)', value: 'brolermorna', line: 1.5 },
+  { lojbanName: 'modzi', englishName: 'Emoji', value: 'emoji', line: 1.5 },
+  { lojbanName: 'vrude', englishName: 'Zbalermorna', value: 'vrude-regular', line: 1.2 },
+  { lojbanName: 'crisa', englishName: 'Zbalermorna', value: 'crisa', line: 1.2 },
+  { lojbanName: 'ritli', englishName: 'Zbalermorna', value: 'ritli-regular', line: 1.2 },
+  { lojbanName: 'primihi', englishName: 'Zbalermorna', value: 'primihi-regular', line: 1.2 },
+  { lojbanName: 'balvi', englishName: 'Zbalermorna', value: 'balvi-regular', line: 1.2 },
+  { lojbanName: 'dunda', englishName: 'Zbalermorna', value: 'dunda-regular', line: 1.2 },
+  { lojbanName: 'nerfopi', englishName: 'Zbalermorna', value: 'nerfopi-regular', line: 1.2 },
+  { lojbanName: 'tanbo', englishName: 'Zbalermorna', value: 'tanbo-regular', line: 1.2 },
+  { lojbanName: '.firakod.', englishName: 'Fira Code Zbalermorna', value: 'fira-code-zlm', line: 1.2 },
+  { lojbanName: 'manri', englishName: 'Zbalermorna', value: 'manri', line: 1.2 },
+  { lojbanName: 'drakono', englishName: 'Zbalermorna', value: 'drakono', line: 1.2 },
+  { lojbanName: '.piper.karot.', englishName: 'Pepper & Carrot', value: 'piper-karot', line: 1.2 },
+  { lojbanName: 'tisna', englishName: 'Zbalermorna', value: 'tisna-bold', line: 1.2 },
+  { lojbanName: "mongolo selyle'u", englishName: 'Traditional Mongolian', value: 'mongolian', line: 1.5 },
+  { lojbanName: "djivexi selyle'u", englishName: 'Thaana, MV Randhoo', value: 'mv-randhoo', line: 1.5 },
+  { lojbanName: "su'unda", englishName: 'Sundanese', value: 'sundanese', line: 1.5 },
+  { lojbanName: 'utco', englishName: 'Tibetan', value: 'tibetan', line: 1.6 },
+  { lojbanName: 'krulermorna', englishName: 'Greek', value: 'krulermorna-greek', line: 1.35 },
+  { lojbanName: 'krulermorna', englishName: 'Cyrillic', value: 'krulermorna-cyrillic', line: 1.35 },
+  { lojbanName: "kopto selyle'u", englishName: 'Coptic', value: 'coptic', line: 1.35 },
+  { lojbanName: 'brolermorna', englishName: 'Hebrew', value: 'brolermorna', line: 1.5 },
 ];
 
 /** Orthographies whose converted output is real Unicode (copyable as text). */
