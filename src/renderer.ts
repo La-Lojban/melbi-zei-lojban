@@ -34,10 +34,11 @@ export async function renderToCanvas(
     image.classList.add('hidden');
   }
 
-  await loadFont(family);
+  const fontDef = fonts.find((f) => f.value === family) || fonts[0];
+  const fontFamily = fontDef.fontFamily ?? family;
+  await loadFont(fontFamily);
   if (renderVersions.get(canvas) !== version) return;
 
-  const fontDef = fonts.find((f) => f.value === family) || fonts[0];
   const ratio = window.devicePixelRatio || 1;
   const container = document.getElementById('render-container');
   const containerStyle = container ? getComputedStyle(container) : null;
@@ -52,7 +53,7 @@ export async function renderToCanvas(
   if (size === null) {
     const vertical = family === 'mongolian';
     ctx.direction = direction;
-    const layout = fitText(ctx, processedText, family, leading, width, vertical);
+    const layout = fitText(ctx, processedText, fontFamily, leading, width, vertical);
     canvas.width = Math.ceil(layout.width * ratio);
     canvas.height = Math.ceil(layout.height * ratio);
     canvas.style.width = `${layout.width}px`;
@@ -79,7 +80,7 @@ export async function renderToCanvas(
   } else if (family === 'mongolian') {
     renderMongolian(ctx, canvas, processedText, width, size, paddingFor(size), ratio);
   } else {
-    renderHorizontal(ctx, canvas, processedText, width, size, family, leading, direction, ratio);
+    renderHorizontal(ctx, canvas, processedText, width, size, fontFamily, leading, direction, ratio);
   }
 
   image.src = canvas.toDataURL('image/webp', 1.0);

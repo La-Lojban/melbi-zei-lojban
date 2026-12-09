@@ -951,6 +951,44 @@ export function mongolianToLatin(input: string): string {
   return out;
 }
 
+const LOJBAN_WORD = /^[aeiouybcdfghjklmnprstvxz'’,]+$/i;
+const CMEVLA_END = /[bcdfgjklmnprstvxz],*$/i;
+const VOWEL_NUCLEUS = /[iu][aeiouy]|ai|au|ei|oi|[aeiouy]/gi;
+
+function isCmevla(word: string): boolean {
+  return LOJBAN_WORD.test(word) && CMEVLA_END.test(word);
+}
+
+export function latinToAccentedLatin(input: string): string {
+  const parts = input.split(/([a-z'’,]+|\.+)/i).filter(Boolean);
+
+  return parts.map((part, i) => {
+    if (part.startsWith('.')) {
+      const before = parts[i - 1] ?? '';
+      const after = parts[i + 1] ?? '';
+      const dots = '·'.repeat(part.length);
+
+      if (isCmevla(before) && after && !/^\s/.test(after)) {
+        // With two explicit pauses, keep one on each neighboring name.
+        if (isCmevla(after) && dots.length > 1) return `${dots.slice(0, -1)} ·`;
+        return dots + ' ';
+      }
+      if (isCmevla(after) && before && !/\s$/.test(before)) return ' ' + dots;
+      return dots;
+    }
+
+    if (!LOJBAN_WORD.test(part)) return part;
+    const accented = part.replace(VOWEL_NUCLEUS, (nucleus) => {
+      if (nucleus === nucleus.toLowerCase()) return nucleus;
+      // Falling diphthongs stress the first vowel. Rising glides lead into the second.
+      const vowel = /^[iu]./i.test(nucleus) ? 1 : 0;
+      return nucleus.slice(0, vowel + 1) + '\u0301' + nucleus.slice(vowel + 1);
+    }).toLowerCase().normalize('NFC');
+
+    return isCmevla(part) ? accented.replace(/\p{L}/u, (letter) => letter.toUpperCase()) : accented;
+  }).join('');
+}
+
 export function preprocess({ text, font }: { text: string; font: string }): string {
   const zbalermornaFonts = [
     'crisa',
@@ -979,6 +1017,8 @@ export function preprocess({ text, font }: { text: string; font: string }): stri
     // The original code was returning string | string[] but joined by ' '.
     // We'll return string.
     return zbalermornaize({ w: '', ot, rfs });
+  } else if (font === 'accented-latin') {
+    return latinToAccentedLatin(text);
   } else if (font === 'mongolian') {
     return latinToMongolian(text);
   } else if (font === 'mv-randhoo') {
