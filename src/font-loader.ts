@@ -32,6 +32,15 @@ const FACE_FILES: Record<string, FaceSpec[]> = {
   drakono: [{ family: 'drakono', file: () => import('./fonts/unicode-drakono.otf?url') }],
   'piper-karot': [{ family: 'piper-karot', file: () => import('./fonts/piper-karot.otf?url') }],
   'tisna-bold': [{ family: 'tisna-bold', weight: 'bold', file: () => import('./fonts/tisna-bold.otf?url') }],
+  'krulermorna-greek': [
+    { family: 'krulermorna-greek', file: () => import('./fonts/noto-sans-greek.woff2?url') },
+  ],
+  'krulermorna-cyrillic': [
+    { family: 'krulermorna-cyrillic', file: () => import('./fonts/noto-sans-cyrillic.woff2?url') },
+  ],
+  coptic: [
+    { family: 'coptic', file: () => import('./fonts/noto-sans-coptic.woff2?url') },
+  ],
   mongolian: [{ family: 'mongolian', file: () => import('./fonts/noto-sans-mongolian-regular.ttf?url') }],
   'mv-randhoo': [{ family: 'mv-randhoo', file: () => import('./fonts/mv-randhoo-regular.ttf?url') }],
   sundanese: [
@@ -53,9 +62,6 @@ const SYSTEM_FAMILIES = new Set([
   'sans-serif',
   'serif',
   'monospace',
-  'krulermorna-greek',
-  'krulermorna-cyrillic',
-  'coptic',
   'brolermorna',
 ]);
 
