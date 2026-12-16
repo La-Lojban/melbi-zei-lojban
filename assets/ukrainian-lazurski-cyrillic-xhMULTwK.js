@@ -1,0 +1,1 @@
+var e=`/melbi-zei-lojban/assets/ukrainian-lazurski-cyrillic-20ZsDU1x.woff2`;export{e as default};
