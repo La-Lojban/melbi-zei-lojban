@@ -32,11 +32,14 @@ const FACE_FILES: Record<string, FaceSpec[]> = {
   drakono: [{ family: 'drakono', file: () => import('./fonts/unicode-drakono.otf?url') }],
   'piper-karot': [{ family: 'piper-karot', file: () => import('./fonts/piper-karot.otf?url') }],
   'tisna-bold': [{ family: 'tisna-bold', weight: 'bold', file: () => import('./fonts/tisna-bold.otf?url') }],
+  'accented-latin': [
+    { family: 'accented-latin', file: () => import('./fonts/eb-garamond-accented-latin.woff2?url') },
+  ],
   'krulermorna-greek': [
     { family: 'krulermorna-greek', file: () => import('./fonts/noto-sans-greek.woff2?url') },
   ],
   'krulermorna-cyrillic': [
-    { family: 'krulermorna-cyrillic', file: () => import('./fonts/noto-sans-cyrillic.woff2?url') },
+    { family: 'krulermorna-cyrillic', file: () => import('./fonts/eb-garamond-cyrillic.woff2?url') },
   ],
   coptic: [
     { family: 'coptic', file: () => import('./fonts/noto-sans-coptic.woff2?url') },

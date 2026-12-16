@@ -28,7 +28,7 @@ export const FONTS: FontDef[] = [
   { lojbanName: 'drakono', englishName: 'Zbalermorna', value: 'drakono', line: 1.2 },
   { lojbanName: '.piper.karot.', englishName: 'Pepper & Carrot', value: 'piper-karot', line: 1.2 },
   { lojbanName: 'tisna', englishName: 'Zbalermorna', value: 'tisna-bold', line: 1.2 },
-  { lojbanName: "latmo selyle'u", englishName: 'Accented Latin', value: 'accented-latin', line: 1.35, fontFamily: 'Arial' },
+  { lojbanName: "latmo selyle'u", englishName: 'Accented Latin', value: 'accented-latin', line: 1.35 },
   { lojbanName: "mongolo selyle'u", englishName: 'Traditional Mongolian', value: 'mongolian', line: 1.5 },
   { lojbanName: "djivexi selyle'u", englishName: 'Thaana, MV Randhoo', value: 'mv-randhoo', line: 1.5 },
   { lojbanName: "su'unda", englishName: 'Sundanese', value: 'sundanese', line: 1.5 },

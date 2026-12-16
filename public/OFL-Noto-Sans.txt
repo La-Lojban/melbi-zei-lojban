@@ -1,4 +1,4 @@
-Lojban subsets of Noto Sans Regular 2.008 (Greek and Cyrillic)
+Lojban subset of Noto Sans Regular 2.008 (Greek)
 Copyright 2015-2021 Google LLC. All Rights Reserved.
 https://github.com/notofonts/noto-fonts/blob/main/hinted/ttf/NotoSans/NotoSans-Regular.ttf
 
