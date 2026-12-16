@@ -1,0 +1,1 @@
+var e=`/melbi-zei-lojban/assets/eb-garamond-cyrillic-Brh8qvbC.woff2`;export{e as default};

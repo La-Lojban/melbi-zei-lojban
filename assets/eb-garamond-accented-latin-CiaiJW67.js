@@ -1,0 +1,1 @@
+var e=`/melbi-zei-lojban/assets/eb-garamond-accented-latin-B8jx_YL1.woff2`;export{e as default};

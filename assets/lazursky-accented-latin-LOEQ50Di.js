@@ -1,1 +1,0 @@
-var e=`/melbi-zei-lojban/assets/lazursky-accented-latin-Bm4ixGXo.woff2`;export{e as default};
